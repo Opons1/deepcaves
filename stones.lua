@@ -11,9 +11,7 @@ local function register_stone(texture, name, description, level, tier, max_digs,
     --where the used overlays are stored
     local overlays = {}
     --step between cracks, to calculate the ones used
-    local crackstep = variants / 5
     for i = 0, variants do
-        local crack = math.round(crackstep * i)
         if i > 0 then
             table.insert(overlays, "^[crack:1:" .. i)
         else
@@ -32,11 +30,11 @@ local function register_stone(texture, name, description, level, tier, max_digs,
         local function findstep(i)
             return math.min(math.ceil(6 * i / max_digs), 6)
         end
-        
+
         local prev_successful_index = 1
         for i = 1, max_digs do
             local step = findstep(i)
-            
+
             if step ~= prev_successful_index then
                 nodes[i] = "deepcaves:" .. name .. step
                 prev_successful_index = step
@@ -51,7 +49,7 @@ local function register_stone(texture, name, description, level, tier, max_digs,
             fullname = fullname .. i
         end
         if replacer then replacer.blacklist[fullname] = true end
-        
+
         local groups = {cracky = level}
         groups.level = 2
         if i ~= 1 then
@@ -252,7 +250,7 @@ local function register_stone(texture, name, description, level, tier, max_digs,
     })
 
     if stairs then
-        stairs.register_stair_and_slab(name, "deepcaves:decorative_" .. name, groups, {texture}, "Decorative " .. description .. " Stair", "Decorative " .. description .. " Slab", default.node_sound_stone_defaults())
+        stairs.register_stair_and_slab(name, "deepcaves:decorative_" .. name, groups, {texture},"Decorative " .. description .. " Stair", "Decorative " .. description .. " Slab", default.node_sound_stone_defaults())
         stairs.register_stair_and_slab(name, "deepcaves:polished_decorative_" .. name, groups, {texture .. "^(deepcaves_polished_overlay.png^[opacity:50)" }, "Polished Decorative " .. description .. " Stair", "Polished Decorative " .. description .. " Slab", default.node_sound_stone_defaults())
         stairs.register_stair_and_slab(name, "deepcaves:decorative_" .. name .. "bricks", groups, {texture .. "^[contrast:0:7^(deepcaves_brick_overlay.png^[opacity:50)" }, "Decorative " .. description .. "Brick Stair", "Decorative " .. description .. " Brick Slab", default.node_sound_stone_defaults())
     end
@@ -296,9 +294,9 @@ local extdata = {
 }
 --1 to 26
 for i = 1, 26 do
-    color_layer = color_layer .. "^[colorize:#000000:30"    
+    color_layer = color_layer .. "^[colorize:#000000:30"
     color_layer = color_layer .. "^[colorize:" .. get_random_color() .. ":60"
-    local utext = texture .. texture_overlay .. color_layer .. "^[opacity:" .. (140 + i * 2) .. ")"    
+    local utext = texture .. texture_overlay .. color_layer .. "^[opacity:" .. (140 + i * 2) .. ")"
     local drops = math.floor(i/2) + 1
     local digs = i * 2 + 10
     register_stone(textures[i] or utext, "dense_stone" .. i .. "_", names[i] or "Dense Stone " .. i, 1, drops, digs, "default:cobble", false, extdata[i] or nil)
