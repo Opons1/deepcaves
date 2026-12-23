@@ -7,6 +7,8 @@ local function register_ore(data)
             groups.cracky = stone.level
         end
         groups.not_in_creative_inventory = 1
+        groups.xp = data.xp and data.xp * stone.tier or nil
+
         local name = "deepcaves:" .. stone.name .. data.name
         core.register_node(name, {
             description = stone.description .. data.description,
@@ -34,7 +36,8 @@ register_ore({
     tiles = gdtxt("default_mineral_coal.png"),
     description = " Dense Coal Ore",
     drop = "default:coal_lump",
-    ore = "default:stone_with_coal"
+    ore = "default:stone_with_coal",
+    xp = 1
 })
 
 register_ore({
@@ -42,7 +45,8 @@ register_ore({
     tiles = gdtxt("default_mineral_tin.png"),
     description = " Dense Tin Ore",
     drop = "default:tin_lump",
-    ore = "default:stone_with_tin"
+    ore = "default:stone_with_tin",
+    xp = 2
 })
 
 register_ore({
@@ -50,7 +54,8 @@ register_ore({
     tiles = gdtxt("default_mineral_copper.png"),
     description = " Dense Copper Ore",
     drop = "default:copper_lump",
-    ore = "default:stone_with_copper"
+    ore = "default:stone_with_copper",
+    xp = 2
 })
 
 register_ore({
@@ -58,7 +63,8 @@ register_ore({
     tiles = gdtxt("default_mineral_iron.png"),
     description = " Dense Iron Ore",
     drop = "default:iron_lump",
-    ore = "default:stone_with_iron"
+    ore = "default:stone_with_iron",
+    xp = 2
 })
 
 register_ore({
@@ -67,7 +73,8 @@ register_ore({
     description = " Dense Gold Ore",
     drop = "default:gold_lump",
     ore = "default:stone_with_gold",
-    groups = {cracky = 1}
+    groups = {cracky = 1},
+    xp = 3
 })
 
 register_ore({
@@ -76,7 +83,8 @@ register_ore({
     description = " Dense Diamond Ore",
     drop = "default:diamond",
     ore = "default:stone_with_diamond",
-    groups = {cracky = 1, level = 3}
+    groups = {cracky = 1, level = 3},
+    xp = 5
 })
 
 register_ore({
@@ -85,9 +93,11 @@ register_ore({
     description = " Dense Mese Ore",
     drop = "default:mese_crystal",
     ore = "default:stone_with_mese",
-    groups = {cracky = 1, level = 2}
+    groups = {cracky = 1, level = 2},
+    xp = 5
 })
---moreores ore
+
+-- moreores ore
 if core.get_modpath("moreores") then
     register_ore({
         name = "dense_silver_ore",
@@ -95,7 +105,8 @@ if core.get_modpath("moreores") then
         description = " Dense Mithril Ore",
         drop = "moreores:silver_lump",
         ore = "moreores:mineral_silver",
-        groups = {cracky = 1, level = 2}
+        groups = {cracky = 1, level = 2},
+        xp = 3
     })
 
     register_ore({
@@ -104,10 +115,12 @@ if core.get_modpath("moreores") then
         description = " Dense Mithril Ore",
         drop = "moreores:mithril_lump",
         ore = "moreores:mineral_mithril",
-        groups = {cracky = 1, level = 3}
+        groups = {cracky = 1, level = 3},
+        xp = 7
     })
 end
---technic ore
+
+-- technic ore
 if core.get_modpath("technic") then
     register_ore({
         name = "dense_chromium_ore",
@@ -115,7 +128,8 @@ if core.get_modpath("technic") then
         description = " Dense Chromium Ore",
         drop = "technic:chromium_lump",
         ore = "technic:mineral_chromium",
-        groups = {cracky = 1, level = 2}
+        groups = {cracky = 1, level = 2},
+        xp = 4
     })
 
     register_ore({
@@ -124,7 +138,8 @@ if core.get_modpath("technic") then
         description = " Dense Lead Ore",
         drop = "technic:lead_lump",
         ore = "technic:mineral_lead",
-        groups = {cracky = 1, level = 2}
+        groups = {cracky = 1, level = 2},
+        xp = 3
     })
 
     register_ore({
@@ -133,12 +148,13 @@ if core.get_modpath("technic") then
         description = " Dense Zinc Ore",
         drop = "technic:zinc_lump",
         ore = "technic:mineral_zinc",
-        groups = {cracky = 1, level = 2}
+        groups = {cracky = 1, level = 2},
+        xp = 3
     })
 end
 
+-- blox
 if core.get_modpath("blox") then
-
     register_ore({
         name = "dense_glow_ore",
         tiles = gdtxt("blox_glowore.png"),
@@ -147,9 +163,11 @@ if core.get_modpath("blox") then
         ore = "blox:glowore",
         groups = {cracky = 1, level = 2},
         light_source = 8,
+        xp = 2
     })
 end
 
+-- terumet
 if core.get_modpath("terumet") then
     register_ore({
         name = "dense_terumetal_ore",
@@ -158,6 +176,7 @@ if core.get_modpath("terumet") then
         drop = "terumet:lump_raw",
         ore = "terumet:ore_raw",
         groups = {cracky = 1, level = 2},
+        xp = 1
     })
 
     register_ore({
@@ -167,9 +186,11 @@ if core.get_modpath("terumet") then
         drop = "terumet:lump_raw",
         ore = "terumet:ore_dense_raw",
         groups = {cracky = 1, level = 2},
+        xp = 3
     })
 end
 
+-- gemstones
 if core.get_modpath("gs_amethyst") then
     register_ore({
         name = "dense_amethyst",
@@ -178,6 +199,7 @@ if core.get_modpath("gs_amethyst") then
         drop = "gs_amethyst:amethyst_ingot",
         ore = "gs_amethyst:amethyst_ore",
         groups = {cracky = 1, level = 3},
+        xp = 4
     })
 end
 
@@ -189,9 +211,9 @@ if core.get_modpath("gs_emerald") then
         drop = "gs_emerald:emerald",
         ore = "gs_emerald:emerald_ore",
         groups = {cracky = 1, level = 3},
+        xp = 4
     })
 end
-
 
 if core.get_modpath("gs_ruby") then
     register_ore({
@@ -201,6 +223,7 @@ if core.get_modpath("gs_ruby") then
         drop = "gs_ruby:ruby",
         ore = "gs_ruby:ruby_ore",
         groups = {cracky = 1, level = 3},
+        xp = 4
     })
 end
 
@@ -212,9 +235,11 @@ if core.get_modpath("gs_sapphire") then
         drop = "gs_sapphire:sapphire",
         ore = "gs_sapphire:sapphire_ore",
         groups = {cracky = 1, level = 3},
+        xp = 4
     })
 end
 
+-- lapis
 if core.get_modpath("lapis") then
     register_ore({
         name = "dense_lapis",
@@ -223,9 +248,11 @@ if core.get_modpath("lapis") then
         drop = "lapis:lapis",
         ore = "lapis:stone_with_lapis",
         groups = {cracky = 1, level = 2},
+        xp = 2
     })
 end
 
+-- quartz
 if core.get_modpath("quartz") then
     register_ore({
         name = "dense_quartz",
@@ -233,7 +260,7 @@ if core.get_modpath("quartz") then
         description = " Dense Quartz Ore",
         drop = "quartz:quartz_crystal",
         ore = "quartz:quartz_ore",
-        groups = {cracky = 1, level = 2},
+        groups = {cracky = 1, level = 2}
     })
 end
 

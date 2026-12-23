@@ -9,5 +9,6 @@ globals = {
     "deepcaves",
     "replacer",
     "stairs",
-    "PcgRandom"
+    "PcgRandom",
+    "terumet",
 }
