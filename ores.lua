@@ -21,11 +21,11 @@ local function register_ore(data)
         table.insert(ores, orecid)
         table.insert(deepcaves.stones[i].nodes, name)
 
-        if deepcaves.config.has_opw_terumet then 
+        if deepcaves.config.has_opw_terumet then
             terumet.register_ore_saw_node(name)
         end
     end
-    deepcaves.ores[core.get_content_id(data.ore)] = ores 
+    deepcaves.ores[core.get_content_id(data.ore)] = ores
 end
 local function gdtxt(texture)
     return "([combine:16x16:0,0=" .. texture .. "^[combine:16x16:1,-1=" .. texture .. ")"

@@ -27,7 +27,6 @@ core.register_node("deepcaves:glow_grass", {
 	tiles = {"deepcaves_glow_grasses.png"},
 	inventory_image = "deepcaves_glow_grasses.png",
 	wield_image = "deepcaves_glow_grasses.png",
-	paramtype = "light",
 	sunlight_propagates = true,
 	walkable = false,
 	buildable_to = true,
@@ -38,7 +37,8 @@ core.register_node("deepcaves:glow_grass", {
 		fixed = {-6 / 16, -0.5, -6 / 16, 6 / 16, -0.25, 6 / 16},
 	},
     is_ground_content = false,
-	paramtype = "light", light_source = 6,
+	paramtype = "light",
+	light_source = 6,
 
 })
 
@@ -49,7 +49,6 @@ core.register_node("deepcaves:glow_grass2", {
 	tiles = {"deepcaves_glow_grasses_2.png"},
 	inventory_image = "deepcaves_glow_grasses_2.png",
 	wield_image = "deepcaves_glow_grasses_2.png",
-	paramtype = "light",
 	sunlight_propagates = true,
 	walkable = false,
 	buildable_to = true,
@@ -60,7 +59,8 @@ core.register_node("deepcaves:glow_grass2", {
 		type = "fixed",
 		fixed = {-6 / 16, -0.5, -6 / 16, 6 / 16, -0.25, 6 / 16},
 	},
-    paramtype = "light", light_source = 6,
+    paramtype = "light",
+	light_source = 6,
     is_ground_content = false,
 
 })
@@ -89,25 +89,12 @@ core.register_node("deepcaves:glow_wood", {
     groups = {choppy = 3, wood = 1}
 })
 
-	drop = {
-		max_items = 1,
-		items = {
-			{
-				items = {"deepcaves:glow_Sapling"},
-				rarity = 30,
-			},
-			{
-				items = {"deepcaves:glow_leaves"},
-			}
-		}
-	},
-
 core.register_node("deepcaves:glowleaves", {
 	description = "Glow Leaves",
 	drawtype = "allfaces",
 	tiles = {"deepcaves_glow_leaves.png"},
 	waving = 1,
-	paramtype = "light", light_source = 8,
+	light_source = 8,
 	paramtype = "light",
 	is_ground_content = false,
 	groups = {snappy = 3, leafdecay = 3, flammable = 2, leaves = 1, leafdecay = 1},
@@ -131,7 +118,7 @@ core.register_node("deepcaves:glowleaves2", {
 	drawtype = "allfaces",
 	tiles = {"deepcaves_glow_leaves_2.png"},
 	waving = 1,
-	paramtype = "light", light_source = 8,
+	light_source = 8,
 	paramtype = "light",
 	is_ground_content = false,
 	groups = {snappy = 3, leafdecay = 3, flammable = 2, leaves = 1, leafdecay = 1},
